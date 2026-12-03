@@ -1,0 +1,27 @@
+name: sandbox-check
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  sandbox-check:
+    name: sandbox-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout (SHA-pinned)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Check
+        run: |
+          if [ -f FAIL ]; then
+            echo "FAIL marker present: this pull request must not merge"
+            exit 1
+          fi
+          echo "sandbox-check ok"
