@@ -25,3 +25,8 @@ jobs:
             exit 1
           fi
           echo "sandbox-check ok"
+
+      - name: Check ordered prefixes against the frozen review timeline
+        run: |
+          python3 -B -m unittest -v
+          python3 -B replay.py
